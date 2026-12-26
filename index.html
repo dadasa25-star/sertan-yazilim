@@ -3,18 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sertan Yazılım | Resmi Uygulama & Oyun Vitrini</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <title>Sertan Yazılım | Uygulama & Ortak Kapalı Test Merkezi</title>
+  <script src="https://cdn+tailwindcss+com"></script>
+  <link rel="stylesheet" href="https://cdnjs+cloudflare+com/ajax/libs/font-awesome/6+5+1/css/all+min+css">
   <script>
     tailwind.config = {
       theme: {
         extend: {
-          colors: {
-            brandBlue: '#0F4C81',
-            brandGreen: '#10B981',
-            brandOrange: '#F97316',
-          }
+          colors: { brandBlue: '#0F4C81', brandGreen: '#10B981', brandOrange: '#F97316' }
         }
       }
     }
@@ -28,16 +24,13 @@
   <script>
     document.addEventListener('contextmenu', e => e.preventDefault());
     document.addEventListener('keydown', e => {
-      if (e.key === 'F12' || 
-         (e.ctrlKey && e.shiftKey && ['I','J','C'].includes(e.key.toUpperCase())) || 
-         (e.ctrlKey && ['U','S'].includes(e.key.toUpperCase()))) {
-        e.preventDefault();
-      }
+      if (e.key === 'F12' || (e.ctrlKey && e.shiftKey && ['I','J','C'].includes(e.key.toUpperCase())) || (e.ctrlKey && ['U','S'].includes(e.key.toUpperCase()))) e.preventDefault();
     });
   </script>
 </head>
 <body class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col">
-  <!-- Üst Menü (Mavi & Turuncu Vurgulu) -->
+
+  <!-- Üst Menü -->
   <header class="bg-brandBlue text-white shadow-lg sticky top-0 z-40 border-b-4 border-brandOrange">
     <div class="max-w-7xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-4">
       <div class="flex items-center gap-3">
@@ -46,24 +39,25 @@
         </div>
         <div>
           <h1 class="text-xl md:text-2xl font-extrabold tracking-tight">SERTAN YAZILIM</h1>
-          <p class="text-xs text-blue-200">Resmi Uygulama & Kapalı Test Merkezi</p>
+          <p class="text-xs text-blue-200">Resmi Uygulama & Ortak Kapalı Test Merkezi</p>
         </div>
       </div>
       <div class="flex items-center gap-2">
         <button onclick="openGroupModal()" class="bg-brandOrange hover:bg-orange-600 text-white text-xs md:text-sm font-semibold px-4 py-2 rounded-lg shadow transition flex items-center gap-2">
           <i class="fa-solid fa-users"></i> Test Grubuna Katıl
         </button>
-        <button id="adminHeaderBtn" onclick="openAdminModal()" class="bg-white/15 hover:bg-white/25 text-white text-xs md:text-sm font-semibold px-3 py-2 rounded-lg transition flex items-center gap-1.5">
-          <i class="fa-solid fa-lock"></i> <span class="hidden sm:inline">Yönetim</span>
+        <button onclick="openAdminModal()" class="bg-white/15 hover:bg-white/25 text-white text-xs md:text-sm font-semibold px-3 py-2 rounded-lg transition flex items-center gap-1.5">
+          <i class="fa-solid fa-lock"></i> <span>Geliştirici / Yönetim</span>
         </button>
       </div>
     </div>
-  </header>  <!-- Tanıtım ve Filtre Alanı -->
+  </header>
+  <!-- Tanıtım ve Filtre Alanı -->
   <section class="bg-gradient-to-r from-brandBlue via-blue-800 to-brandGreen text-white py-10 px-4">
     <div class="max-w-7xl mx-auto text-center">
-      <h2 class="text-2xl md:text-4xl font-extrabold mb-3">Google Play Uygulamalarımız & Test Sürümlerimiz</h2>
+      <h2 class="text-2xl md:text-4xl font-extrabold mb-3">Google Play Uygulamalarımız & Ortak Kapalı Test Havuzu</h2>
       <p class="text-sm md:text-base text-blue-100 max-w-2xl mx-auto mb-6">
-        Sertan Yazılım tarafından geliştirilen mobil uygulamaları ve oyunları keşfedin. Kapalı test aşamasındaki projelerimize katılarak erken erişim sağlayabilirsiniz.
+        Sertan Yazılım ve onaylı geliştiricilerimizin uygulamalarını keşfedin. Kapalı test aşamasındaki projelere ortak test grubumuz üzerinden katılarak destek olabilirsiniz.
       </p>
       <div class="inline-flex bg-white/10 p-1.5 rounded-xl backdrop-blur-sm gap-1 flex-wrap justify-center">
         <button onclick="filterApps('all')" id="tab-all" class="filter-btn bg-white text-brandBlue font-bold px-4 py-2 rounded-lg text-sm transition">Tümü</button>
@@ -90,10 +84,10 @@
     <div id="appsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
   </main>
 
-  <!-- Uygulama Detay Penceresi (Modal) -->
+  <!-- Uygulama Detay Penceresi -->
   <div id="detailModal" class="fixed inset-0 bg-slate-900/75 hidden items-center justify-center z-50 p-4 backdrop-blur-sm">
     <div class="bg-white rounded-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border-t-4 border-brandBlue">
-    <div class="p-5 border-b border-slate-100 flex items-center justify-between sticky top-0 bg-white z-10">
+      <div class="p-5 border-b border-slate-100 flex items-center justify-between sticky top-0 bg-white z-10">
         <div class="flex items-center gap-3">
           <img id="modalLogoImg" src="" alt="Logo" class="hidden w-10 h-10 rounded-xl object-cover border border-slate-200 shadow-sm">
           <h3 id="modalTitle" class="text-xl font-extrabold text-brandBlue">Uygulama Adı</h3>
@@ -105,18 +99,17 @@
       </div>
       <div class="p-6 space-y-6">
         <div class="bg-slate-900 rounded-xl p-2 relative">
-          <img id="modalMainImg" src="" <img id="modalMainImg" src="" onclick="openLightbox(this.src)" alt="Ekran Görüntüsü" class="clickable-img w-full h-64 md:h-80 object-contain rounded-lg mx-auto">">
+          <img id="modalMainImg" src="" onclick="openLightbox(this.src)" alt="Ekran Görüntüsü" class="clickable-img w-full h-64 md:h-80 object-contain rounded-lg mx-auto">
           <div id="modalThumbs" class="flex gap-2 mt-3 overflow-x-auto pb-1 justify-center"></div>
         </div>
         <div class="flex flex-wrap items-center justify-between gap-3 bg-slate-50 p-3 rounded-xl border border-slate-200">
           <span class="text-sm font-semibold text-slate-600"><i class="fa-solid fa-code-branch text-brandOrange mr-1"></i> Sürüm: <strong id="modalVersion" class="text-slate-900"></strong></span>
-          <span class="text-sm font-semibold text-slate-600"><i class="fa-solid fa-shield-halved text-brandGreen mr-1"></i> Geliştirici: <strong class="text-slate-900">Sertan Yazılım</strong></span>
+          <span class="text-sm font-semibold text-slate-600"><i class="fa-solid fa-user-gear text-brandGreen mr-1"></i> Geliştirici: <strong id="modalDevName" class="text-slate-900">Sertan Yazılım</strong></span>
         </div>
         <div>
           <h4 class="text-sm font-bold uppercase tracking-wider text-brandBlue mb-2">Program İşlevi ve Detaylı Açıklama</h4>
           <p id="modalFullDesc" class="text-slate-700 text-sm md:text-base leading-relaxed whitespace-pre-line"></p>
         </div>
-        <!-- Erişim / Kapalı Test Kilit Alanı -->
         <div id="modalActionArea" class="pt-2"></div>
       </div>
     </div>
@@ -129,7 +122,7 @@
       </div>
       <h3 class="text-xl font-extrabold text-slate-800">Ortak Kapalı Test Kullanıcısı Grubu</h3>
       <p class="text-sm text-slate-600 leading-relaxed">
-        Google Play politikaları gereği kapalı test aşamasındaki uygulamalarımızı indirebilmek için önce ortak test grubumuza katılmanız gerekmektedir.
+        Tüm kapalı test uygulamalarımızı indirebilmek ve test sürecine katılabilmek için önce ortak Google Test Grubumuza üye olmanız gerekmektedir.
       </p>
       <div class="space-y-2.5 pt-2">
         <a id="globalGroupLinkBtn" href="https://groups.google.com/g/12-test-14" target="_blank" class="block w-full bg-brandBlue hover:bg-blue-800 text-white font-bold py-3 rounded-xl shadow transition">
@@ -143,51 +136,79 @@
     </div>
   </div>
 
-  <!-- Yönetim Paneli Penceresi (Admin Modal) -->
+  <!-- Geliştirici & Yönetim Paneli Penceresi -->
   <div id="adminModal" class="fixed inset-0 bg-slate-900/80 hidden items-center justify-center z-50 p-4 backdrop-blur-sm">
     <div class="bg-white rounded-2xl max-w-4xl w-full max-h-[92vh] overflow-y-auto shadow-2xl border-t-4 border-brandGreen">
       <div class="p-5 border-b border-slate-100 flex items-center justify-between sticky top-0 bg-white z-10">
-                      <h3 class="text-lg font-extrabold text-brandBlue flex items-center gap-2">
-          <i class="fa-solid fa-sliders text-brandOrange"></i> Sertan Yazılım Yönetim Paneli
+        <h3 class="text-lg font-extrabold text-brandBlue flex items-center gap-2">
+          <i class="fa-solid fa-sliders text-brandOrange"></i> Sertan Yazılım Geliştirici & Yönetim Paneli
         </h3>
-
         <button onclick="closeAdminModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-red-100 text-slate-600 hover:text-red-600 flex items-center justify-center">
           <i class="fa-solid fa-xmark"></i>
         </button>
       </div>
 
       <!-- Giriş Ekranı -->
-      <div id="adminLoginView" class="p-10 text-center space-y-4">
+      <div id="adminLoginView" class="p-8 text-center space-y-4">
         <div class="w-16 h-16 rounded-full bg-blue-50 text-brandBlue flex items-center justify-center text-3xl mx-auto">
           <i class="fa-brands fa-google"></i>
         </div>
-        <h4 class="text-lg font-bold text-slate-800">Yönetici Doğrulaması</h4>
-        <p class="text-sm text-slate-500 max-w-md mx-auto">Program eklemek, düzenlemek veya test grubu ayarlarını değiştirmek için yetkili Google hesabınızla giriş yapın.</p>
+        <h4 class="text-lg font-bold text-slate-800">Geliştirici Girişi & Başvuru</h4>
+        <p class="text-sm text-slate-600 max-w-md mx-auto">Programlarınızı platformumuzda yayınlamak için Google hesabınızla giriş yapın. İlk girişinizde üyelik talebiniz otomatik olarak yönetici onayına düşer.</p>
         <button onclick="adminGoogleLogin()" class="bg-brandBlue hover:bg-blue-800 text-white font-bold px-6 py-3 rounded-xl shadow inline-flex items-center gap-2 transition">
-          <i class="fa-brands fa-google"></i> Google ile Yönetici Girişi Yap
+          <i class="fa-brands fa-google"></i> Google ile Giriş Yap / Başvur
         </button>
         <p id="adminAuthMsg" class="text-xs text-red-600 font-semibold"></p>
+      </div>
+
+      <!-- Onay Bekleyen Üye Ekranı -->
+      <div id="pendingApprovalView" class="hidden p-8 text-center space-y-4">
+        <div class="w-16 h-16 rounded-full bg-orange-100 text-brandOrange flex items-center justify-center text-3xl mx-auto">
+          <i class="fa-solid fa-hourglass-half"></i>
+        </div>
+        <h4 class="text-lg font-extrabold text-slate-800">Üyelik Onayınız Bekleniyor</h4>
+        <p class="text-sm text-slate-600 max-w-lg mx-auto">Başvurunuz (<strong id="pendingEmailText"></strong>) yönetici paneline iletildi. Yönetici onayından sonra kendi uygulamalarınızı ekleyip yönetebilirsiniz.</p>
+        <div class="bg-blue-50 border border-blue-200 rounded-xl p-4 max-w-lg mx-auto text-left text-xs text-slate-700 space-y-1.5">
+          <p class="font-bold text-brandBlue"><i class="fa-solid fa-circle-info mr-1"></i> Katılım Şartlarımız:</p>
+          <p>• Tüm kapalı test uygulamaları yalnızca platformumuzun <strong>Ortak Google Test Grubu</strong> üzerinden yayınlanır.</p>
+          <p>• Google Play Console kapalı test ayarlarınıza ortak grup adresimizi eklemeniz ve diğer üyelerin testlerine destek olmanız zorunludur.</p>
+        </div>
+        <button onclick="adminLogout()" class="bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-bold px-4 py-2 rounded-lg">Çıkış Yap</button>
       </div>
 
       <!-- Yetkili Yönetim İçeriği -->
       <div id="adminDashboardView" class="hidden p-6 space-y-6">
         <div class="flex flex-wrap items-center justify-between gap-3 bg-blue-50 p-3.5 rounded-xl border border-blue-100">
           <div class="text-xs text-slate-700">
-            <span class="font-bold text-brandBlue">Aktif Yönetici:</span> <span id="adminEmailLabel"></span><br>
-            <span class="text-slate-500">UID: <code id="adminUidLabel" class="bg-white px-1.5 py-0.5 rounded border"></code></span>
+            <span class="font-bold text-brandBlue">Aktif Hesap:</span> <span id="adminEmailLabel"></span>
+            <span id="roleBadge" class="ml-2 px-2 py-0.5 rounded-full text-[10px] font-extrabold"></span>
           </div>
           <button onclick="adminLogout()" class="bg-red-500 hover:bg-red-600 text-white text-xs font-bold px-3.5 py-2 rounded-lg">Çıkış Yap</button>
         </div>
 
-        <!-- Ortak Grup Ayarı -->
-        <div class="bg-orange-50/70 p-4 rounded-xl border border-orange-200 flex flex-col sm:flex-row gap-3 items-end">
-          <div class="flex-grow w-full">
-            <label class="block text-xs font-bold text-slate-700 mb-1">Ortak Google Test Grubu Linki</label>
-            <input type="text" id="settingGroupUrl" class="w-full px-3 py-2 text-sm border rounded-lg bg-white" placeholder="https://groups.google.com/g/12-test-14">
-          </div>
-          <button onclick="saveGroupSetting()" class="bg-brandOrange hover:bg-orange-600 text-white text-xs font-bold px-4 py-2.5 rounded-lg whitespace-nowrap">Grubu Kaydet</button>
+        <!-- Zorunlu Geliştirici Kuralları Bildirimi -->
+        <div class="bg-amber-50 border-l-4 border-brandOrange p-4 rounded-r-xl text-xs text-slate-700 space-y-1.5">
+          <p class="font-extrabold text-brandOrange text-sm"><i class="fa-solid fa-triangle-exclamation mr-1"></i> Önemli Geliştirici Kuralları & Ortak Grup Bildirimi</p>
+          <p>1. Platformumuzda <strong>tek ortak Google Test Grubu</strong> kullanılmaktadır; kişisel grup linki eklenemez.</p>
+          <p>2. Kapalı test uygulaması yayınlarken Google Play Console panelinizdeki <strong>Test Kullanıcıları (Google Groups)</strong> alanına ortak test grubu adresimizi mutlaka eklemelisiniz.</p>
+          <p>3. Sadece kendi eklediğiniz uygulamaları düzenleyebilir veya silebilirsiniz.</p>
         </div>
 
+        <!-- Sadece Süper Admin Bölümü (Grup Ayarı . Üye Onay Listesi) -->
+        <div id="superAdminSection" class="hidden space-y-4 bg-slate-100 p-4 rounded-2xl border border-slate-300">
+          <h4 class="font-extrabold text-brandBlue text-sm"><i class="fa-solid fa-crown text-brandOrange mr-1"></i> Süper Yönetici Kontrolleri</h4>
+          <div class="flex flex-col sm:flex-row gap-2 items-end">
+            <div class="flex-grow w-full">
+              <label class="block text-xs font-bold text-slate-700 mb-1">Ortak Google Test Grubu Linki</label>
+              <input type="text" id="settingGroupUrl" class="w-full px-3 py-2 text-sm border rounded-lg bg-white" placeholder="https://groups.google.com/g/12-test-14">
+            </div>
+            <button onclick="saveGroupSetting()" class="bg-brandOrange hover:bg-orange-600 text-white text-xs font-bold px-4 py-2.5 rounded-lg whitespace-nowrap">Grubu Kaydet</button>
+          </div>
+          <div>
+            <p class="text-xs font-bold text-slate-700 mb-2">Geliştirici Başvuruları & Onaylı Üyeler</p>
+            <div id="usersApprovalList" class="space-y-2 max-h-48 overflow-y-auto"></div>
+          </div>
+        </div>
         <!-- Program Ekle / Düzenle Formu -->
         <form id="appForm" onsubmit="saveApp(event)" class="bg-slate-50 p-5 rounded-2xl border border-slate-200 space-y-4">
           <div class="flex items-center justify-between">
@@ -195,11 +216,17 @@
             <button type="button" id="cancelEditBtn" onclick="resetForm()" class="hidden text-xs bg-slate-200 hover:bg-slate-300 px-3 py-1 rounded-lg font-semibold">Vazgeç</button>
           </div>
           <input type="hidden" id="editAppId">
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
               <label class="block text-xs font-bold text-slate-700 mb-1">Program Adı *</label>
               <input type="text" id="appName" required class="w-full px-3 py-2 text-sm border rounded-lg bg-white" placeholder="Örn: Güncel Piyasa">
             </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Geliştirici / Stüdyo Adı *</label>
+              <input type="text" id="appDevName" required class="w-full px-3 py-2 text-sm border rounded-lg bg-white" placeholder="Örn: Sertan Yazılım">
+            </div>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
               <label class="block text-xs font-bold text-slate-700 mb-1">Sürüm (YY.MM.DD) *</label>
               <input type="text" id="appVersion" required class="w-full px-3 py-2 text-sm border rounded-lg bg-white" placeholder="Örn: 26.12.26">
@@ -214,7 +241,7 @@
           </div>
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1">Google Play veya Kapalı Test Linki *</label>
-            <input type="url" id="appUrl" required class="w-full px-3 py-2 text-sm border rounded-lg bg-white" placeholder="https://play.google.com/store/apps/details?id=+++">
+            <input type="url" id="appUrl" required class="w-full px-3 py-2 text-sm border rounded-lg bg-white" placeholder="https://play+google+com/store/apps/details?id=...">
           </div>
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1">Kısa Açıklama (Kartta Görünür) *</label>
@@ -225,16 +252,15 @@
             <textarea id="appFullDesc" required rows="4" class="w-full px-3 py-2 text-sm border rounded-lg bg-white" placeholder="Programın tüm özelliklerini, kullanım alanlarını ve detaylarını buraya yazın..."></textarea>
           </div>
           <div>
-                      <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">Program Logosu / İkonu (Tek Resim - Önerilen) *</label>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Program Logosu / İkonu (Tek Resim - İdeal)</label>
             <div class="flex items-center gap-3">
               <input type="file" id="appLogoInput" accept="image/*" onchange="handleLogoFile(event)" class="w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-brandOrange file:text-white hover:file:bg-orange-600">
               <img id="logoPreviewImg" src="" alt="Logo" class="hidden w-12 h-12 rounded-xl object-cover border-2 border-brandOrange shadow-sm">
             </div>
           </div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">Program Görselleri (En az 1, en fazla 6 adet - İdeal: 2-6 resim) *</label>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Program Görselleri (En az 1, en fazla 6 adet - Önerilen: 2-6 resim) *</label>
             <input type="file" id="appImagesInput" accept="image/*" multiple onchange="handleImageFiles(event)" class="w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-brandBlue file:text-white hover:file:bg-blue-800">
-            <p class="text-[11px] text-slate-400 mt-1">Resimler otomatik olarak web hızına uygun boyuta sıkıştırılır.</p>
             <div id="imagePreviewList" class="grid grid-cols-3 sm:grid-cols-6 gap-2 mt-3"></div>
           </div>
           <button type="submit" id="saveAppBtn" class="w-full bg-brandGreen hover:bg-emerald-600 text-white font-extrabold py-3 rounded-xl shadow transition flex items-center justify-center gap-2">
@@ -244,36 +270,38 @@
 
         <!-- Kayıtlı Programlar Yönetimi -->
         <div>
-          <h4 class="font-extrabold text-slate-800 text-sm mb-3">Yayınlanan / Kayıtlı Programlarınız</h4>
+          <h4 id="adminListHeading" class="font-extrabold text-slate-800 text-sm mb-3">Yayınlanan / Kayıtlı Programlarınız</h4>
           <div id="adminAppsList" class="space-y-2.5"></div>
         </div>
       </div>
     </div>
   </div>
+
   <!-- Tam Ekran Resim Büyütme (Lightbox) -->
   <div id="lightboxModal" onclick="closeLightbox()" class="fixed inset-0 bg-black/90 hidden items-center justify-center z-[60] p-4 cursor-zoom-out">
     <button onclick="closeLightbox()" class="absolute top-5 right-5 w-10 h-10 rounded-full bg-white/20 hover:bg-white/40 text-white text-xl flex items-center justify-center transition">
       <i class="fa-solid fa-xmark"></i>
     </button>
-    <img id="lightboxImg" src="" alt="Büyük Görsel" class="max-w-full max-h-[92vh] object-contain rounded-xl shadow-2xl">
+    <img id="lightboxImg" src="" alt="Büyük Görsel" style="pointer-events: auto;" class="max-w-full max-h-[92vh] object-contain rounded-xl shadow-2xl">
   </div>
 
   <!-- Alt Bilgi (Footer) -->
   <footer class="bg-slate-900 text-slate-400 text-center py-6 px-4 text-xs border-t-4 border-brandGreen mt-auto">
     <p class="text-white font-semibold mb-1">Sertan Yazılım için Sertan Alver tarafından tasarlanmıştır. Tüm hakları saklıdır.</p>
-    <p>Google Play & Kapalı Test Uygulama Merkezi</p>
-  </footer>  
+    <p>Google Play & Ortak Kapalı Test Uygulama Merkezi</p>
+  </footer>
   <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-    import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
-    import { getDatabase, ref, set, push, onValue, remove, update } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
+    import { initializeApp } from "https://www+gstatic+com/firebasejs/10+8+0/firebase-app+js";
+    import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www+gstatic+com/firebasejs/10+8+0/firebase-auth+js";
+    import { getDatabase, ref, set, push, onValue, remove, update, get } from "https://www+gstatic+com/firebasejs/10+8+0/firebase-database+js";
 
+    const SUPER_ADMIN_UID = "nEdF2JjokdQ7YwTEZn0mhbEXWR92";
     const firebaseConfig = {
       apiKey: "AIzaSyBGK7Sndc_0yZGBAsX3OnQMtbxIOCKhkk0",
-      authDomain: "sertan-yazilim.firebaseapp.com",
-      databaseURL: "https://sertan-yazilim-default-rtdb.europe-west1.firebasedatabase.app",
+      authDomain: "sertan-yazilim+firebaseapp+com",
+      databaseURL: "https://sertan-yazilim-default-rtdb+europe-west1+firebasedatabase+app",
       projectId: "sertan-yazilim",
-      storageBucket: "sertan-yazilim.firebasestorage.app",
+      storageBucket: "sertan-yazilim+firebasestorage+app",
       messagingSenderId: "333001389053",
       appId: "1:333001389053:web:84ac0e9ee99a5a5c521f94"
     };
@@ -285,10 +313,11 @@
 
     let allApps = [];
     let currentFilter = 'all';
-    let globalGroupUrl = "https://groups.google.com/g/12-test-14";
+    let globalGroupUrl = "https://groups+google+com/g/12-test-14";
     let uploadedBase64Images = [];
     let uploadedLogoBase64 = "";
     let activeModalAppId = null;
+    let currentUser = null;
 
     onValue(ref(db, 'settings/groupUrl'), (snap) => {
       if (snap.exists() && snap.val()) {
@@ -347,9 +376,12 @@
               <div>
                 <div class="flex items-center gap-2.5">
                   <img src="${logoSrc}" alt="Logo" class="w-9 h-9 rounded-xl object-cover border border-slate-200 shadow-sm flex-shrink-0">
-                  <h3 class="text-lg font-extrabold text-brandBlue group-hover:text-brandOrange transition">${item.name}</h3>
+                  <div>
+                    <h3 class="text-lg font-extrabold text-brandBlue group-hover:text-brandOrange transition leading-tight">${item.name}</h3>
+                    <p class="text-[11px] text-slate-400 font-semibold">${item.devName || 'Sertan Yazılım'}</p>
+                  </div>
                 </div>
-                <p class="text-xs sm:text-sm text-slate-600 mt-2 line-clamp-2">${item.shortDesc}</p>
+                <p class="text-xs sm:text-sm text-slate-600 mt-2.5 line-clamp-2">${item.shortDesc}</p>
               </div>
               <div class="pt-2 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-brandBlue">
                 <span>${item.images ? item.images.length : 1} Görsel • Detayları Gör</span>
@@ -365,6 +397,7 @@
       activeModalAppId = id;
       document.getElementById('modalTitle').textContent = item.name;
       document.getElementById('modalVersion').textContent = item.version;
+      document.getElementById('modalDevName').textContent = item.devName || 'Sertan Yazılım';
       document.getElementById('modalFullDesc').textContent = item.fullDesc;
 
       const mLogo = document.getElementById('modalLogoImg');
@@ -394,40 +427,98 @@
     function renderModalActionArea(item) {
       if (!item) return;
       const area = document.getElementById('modalActionArea');
-      const joined = localStorage.getItem('sertan_test_group_joined') === 'true';
-
       if (item.status === 'published') {
         area.innerHTML = `<a href="${item.url}" target="_blank" class="block w-full text-center bg-brandGreen hover:bg-emerald-600 text-white font-extrabold py-3.5 rounded-xl shadow-lg transition"><i class="fa-brands fa-google-play mr-2"></i> Google Play'de Aç ve İndir</a>`;
-      } else if (!joined) {
-        area.innerHTML = `<div class="bg-orange-50 border-2 border-brandOrange rounded-2xl p-5 space-y-3 text-center"><p class="text-sm font-bold text-slate-800"><i class="fa-solid fa-lock text-brandOrange mr-1"></i> Kapalı Test Erişim Kilidi</p><p class="text-xs text-slate-600">Bu uygulama kapalı test aşamasındadır. Test indirme linkini görebilmek için önce ortak Google Test Grubumuza katılmalısınız.</p><div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1"><a href="${globalGroupUrl}" target="_blank" class="bg-brandBlue hover:bg-blue-800 text-white text-xs font-bold py-3 px-4 rounded-xl transition">1. Test Grubuna Katıl</a><button onclick="confirmGroupJoin()" class="bg-brandGreen hover:bg-emerald-600 text-white text-xs font-bold py-3 px-4 rounded-xl transition">2. Katıldım, Linki Göster</button></div></div>`;
-              } else {
+      } else {
         area.innerHTML = `<div class="space-y-3"><a href="${globalGroupUrl}" target="_blank" class="block w-full text-center bg-brandBlue hover:bg-blue-800 text-white font-extrabold py-3.5 px-4 rounded-xl shadow-lg transition"><i class="fa-solid fa-users mr-2"></i> Kapalı test linkinin açılması için Google Test Grubumuza üye olmalısınız (Gruba Katıl)</a><a href="${item.url}" target="_blank" class="block w-full text-center bg-brandOrange hover:bg-orange-600 text-white font-extrabold py-3.5 rounded-xl shadow-lg transition"><i class="fa-solid fa-flask mr-2"></i> Google Play Kapalı Test Linkine Git</a></div>`;
       }
-      }
+    }
 
     window.openLightbox = (src) => { if (!src) return; document.getElementById('lightboxImg').src = src; document.getElementById('lightboxModal').classList.remove('hidden'); document.getElementById('lightboxModal').classList.add('flex'); };
     window.closeLightbox = () => { document.getElementById('lightboxModal').classList.add('hidden'); document.getElementById('lightboxModal').classList.remove('flex'); };
     window.closeDetailModal = () => { activeModalAppId = null; document.getElementById('detailModal').classList.add('hidden'); document.getElementById('detailModal').classList.remove('flex'); };
     window.openGroupModal = () => { document.getElementById('groupModal').classList.remove('hidden'); document.getElementById('groupModal').classList.add('flex'); };
     window.closeGroupModal = () => { document.getElementById('groupModal').classList.add('hidden'); document.getElementById('groupModal').classList.remove('flex'); };
-    window.confirmGroupJoin = () => { localStorage.setItem('sertan_test_group_joined', 'true'); closeGroupModal(); if (activeModalAppId) renderModalActionArea(allApps.find(x => x.id === activeModalAppId)); };
+    window.confirmGroupJoin = () => { localStorage.setItem('sertan_test_group_joined', 'true'); closeGroupModal(); };
 
     window.openAdminModal = () => { document.getElementById('adminModal').classList.remove('hidden'); document.getElementById('adminModal').classList.add('flex'); };
     window.closeAdminModal = () => { document.getElementById('adminModal').classList.add('hidden'); document.getElementById('adminModal').classList.remove('flex'); };
     window.adminGoogleLogin = () => signInWithPopup(auth, provider).catch(e => { document.getElementById('adminAuthMsg').textContent = "Giriş Hatası: " + e.message; });
     window.adminLogout = () => signOut(auth);
 
-    onAuthStateChanged(auth, (user) => {
-      if (user) {
-        document.getElementById('adminLoginView').classList.add('hidden');
-        document.getElementById('adminDashboardView').classList.remove('hidden');
-        document.getElementById('adminEmailLabel').textContent = user.email;
-        document.getElementById('adminUidLabel').textContent = user.uid;
-      } else {
-        document.getElementById('adminLoginView').classList.remove('hidden');
-        document.getElementById('adminDashboardView').classList.add('hidden');
+    onAuthStateChanged(auth, async (user) => {
+      currentUser = user;
+      const loginV = document.getElementById('adminLoginView');
+      const pendV = document.getElementById('pendingApprovalView');
+      const dashV = document.getElementById('adminDashboardView');
+      loginV.classList.add('hidden'); pendV.classList.add('hidden'); dashV.classList.add('hidden');
+
+      if (!user) { loginV.classList.remove('hidden'); return; }
+
+      await update(ref(db, 'users/' + user.uid), { email: user.email, name: user.displayName || user.email, lastLogin: Date.now() });
+      const isSuper = user.uid === SUPER_ADMIN_UID;
+      let isApproved = isSuper;
+      if (!isSuper) {
+        const snap = await get(ref(db, 'approvedUsers/' + user.uid));
+        isApproved = snap.exists() && snap.val() === true;
       }
+
+      if (!isApproved) {
+        document.getElementById('pendingEmailText').textContent = user.email;
+        pendV.classList.remove('hidden');
+        return;
+      }
+
+      dashV.classList.remove('hidden');
+      document.getElementById('adminEmailLabel').textContent = user.email;
+      const rBadge = document.getElementById('roleBadge');
+      if (isSuper) {
+        rBadge.textContent = "Süper Yönetici"; rBadge.className = "ml-2 px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-brandOrange text-white";
+        document.getElementById('superAdminSection').classList.remove('hidden');
+        document.getElementById('adminListHeading').textContent = "Tüm Geliştiricilerin Yayınlanan Programları";
+        listenUsersForApproval();
+      } else {
+        rBadge.textContent = "Onaylı Geliştirici"; rBadge.className = "ml-2 px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-brandGreen text-white";
+        document.getElementById('superAdminSection').classList.add('hidden');
+        document.getElementById('adminListHeading').textContent = "Sizin Yayınladığınız Programlar";
+      }
+      renderAdminApps();
     });
+    function listenUsersForApproval() {
+      onValue(ref(db, 'users'), async (uSnap) => {
+        const aSnap = await get(ref(db, 'approvedUsers'));
+        const approvedMap = aSnap.exists() ? aSnap.val() : {};
+        const list = document.getElementById('usersApprovalList');
+        list.innerHTML = '';
+        if (!uSnap.exists()) return;
+        const users = uSnap.val();
+        Object.keys(users).forEach(uid => {
+          if (uid === SUPER_ADMIN_UID) return;
+          const u = users[uid];
+          const isApp = approvedMap[uid] === true;
+          list.innerHTML += `
+            <div class="flex items-center justify-between bg-white p-2.5 rounded-xl border border-slate-200 text-xs">
+              <div>
+                <p class="font-bold text-slate-800">${u.name || 'İsimsiz'}</p>
+                <p class="text-[11px] text-slate-500">${u.email}</p>
+              </div>
+              <button onclick="toggleUserApproval('${uid}', ${!isApp})" class="${isApp ? 'bg-red-100 text-red-600 hover:bg-red-600 hover:text-white' : 'bg-brandGreen text-white hover:bg-emerald-600'} font-bold px-3 py-1.5 rounded-lg transition">
+                ${isApp ? 'Yetkiyi Kaldır' : 'Onayla'}
+              </button>
+            </div>`;
+        });
+        if (list.innerHTML === '') list.innerHTML = '<p class="text-xs text-slate-400">Henüz giriş yapan başka geliştirici bulunmuyor.</p>';
+      });
+    }
+
+    window.toggleUserApproval = (uid, approve) => {
+      if (approve) {
+        set(ref(db, 'approvedUsers/' + uid), true).then(() => listenUsersForApproval());
+      } else {
+        remove(ref(db, 'approvedUsers/' + uid)).then(() => listenUsersForApproval());
+      }
+    };
+
     window.saveGroupSetting = () => {
       const url = document.getElementById('settingGroupUrl').value.trim();
       if (!url) return alert("Geçerli bir grup linki girin.");
@@ -483,10 +574,13 @@
 
     window.saveApp = (e) => {
       e.preventDefault();
+      if (!currentUser) return;
       if (uploadedBase64Images.length < 1) return alert("En az 1 adet resim yüklemelisiniz (önerilen 2-6 adet).");
       const editId = document.getElementById('editAppId').value;
+      const existing = editId ? allApps.find(a => a.id === editId) : null;
       const payload = {
         name: document.getElementById('appName').value.trim(),
+        devName: document.getElementById('appDevName').value.trim(),
         logo: uploadedLogoBase64,
         version: document.getElementById('appVersion').value.trim(),
         status: document.getElementById('appStatus').value,
@@ -494,6 +588,7 @@
         shortDesc: document.getElementById('appShortDesc').value.trim(),
         fullDesc: document.getElementById('appFullDesc').value.trim(),
         images: uploadedBase64Images,
+        ownerUid: existing ? (existing.ownerUid || currentUser.uid) : currentUser.uid,
         updatedAt: Date.now()
       };
       if (editId) {
@@ -509,6 +604,7 @@
       if (!item) return;
       document.getElementById('editAppId').value = id;
       document.getElementById('appName').value = item.name;
+      document.getElementById('appDevName').value = item.devName || 'Sertan Yazılım';
       document.getElementById('appVersion').value = item.version;
       document.getElementById('appStatus').value = item.status;
       document.getElementById('appUrl').value = item.url;
@@ -541,10 +637,13 @@
 
     function renderAdminApps() {
       const list = document.getElementById('adminAppsList');
+      if (!list || !currentUser) return;
       list.innerHTML = '';
-      allApps.forEach(item => {
+      const isSuper = currentUser.uid === SUPER_ADMIN_UID;
+      const myApps = isSuper ? allApps : allApps.filter(a => a.ownerUid === currentUser.uid);
+      myApps.forEach(item => {
         const badge = item.status === 'published' ? 'text-emerald-600' : 'text-orange-600';
-        list.innerHTML += `<div class="flex items-center justify-between bg-white p-3 rounded-xl border border-slate-200 gap-2"><div><p class="font-bold text-sm text-slate-800">${item.name} <span class="text-xs text-slate-400">(v${item.version})</span></p><span class="text-[11px] font-semibold ${badge}">${item.status === 'published' ? 'Yayında' : 'Kapalı Test'}</span></div><div class="flex gap-1.5"><button onclick="editApp('${item.id}')" class="bg-blue-50 hover:bg-blue-100 text-brandBlue text-xs font-bold px-3 py-1.5 rounded-lg">Düzenle</button><button onclick="deleteApp('${item.id}', '${item.name}')" class="bg-red-50 hover:bg-red-100 text-red-600 text-xs font-bold px-3 py-1.5 rounded-lg">Sil</button></div></div>`;
+        list.innerHTML += `<div class="flex items-center justify-between bg-white p-3 rounded-xl border border-slate-200 gap-2"><div><p class="font-bold text-sm text-slate-800">${item.name} <span class="text-xs text-slate-400">(v${item.version} • ${item.devName || 'Sertan Yazılım'})</span></p><span class="text-[11px] font-semibold ${badge}">${item.status === 'published' ? 'Yayında' : 'Kapalı Test'}</span></div><div class="flex gap-1.5"><button onclick="editApp('${item.id}')" class="bg-blue-50 hover:bg-blue-100 text-brandBlue text-xs font-bold px-3 py-1.5 rounded-lg">Düzenle</button><button onclick="deleteApp('${item.id}', '${item.name}')" class="bg-red-50 hover:bg-red-100 text-red-600 text-xs font-bold px-3 py-1.5 rounded-lg">Sil</button></div></div>`;
       });
     }
   </script>
