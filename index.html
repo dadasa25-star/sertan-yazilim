@@ -269,14 +269,14 @@
     <p>Google Play & Kapalı Test Uygulama Merkezi</p>
   </footer>  
   <script type="module">
-    import { initializeApp } from "https://gstatic.com";
-    import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://gstatic.com";
-    import { getDatabase, ref, set, push, onValue, remove, update } from "https://gstatic.com";
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+    import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+    import { getDatabase, ref, set, push, onValue, remove, update } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyBGK7Sndc_0yZGBAsX3OnQMtbxIOCKhkk0",
-      authDomain: "https://firebaseapp.com",
-      databaseURL: "https://firebasedatabase.app",
+      authDomain: "sertan-yazilim.firebaseapp.com",
+      databaseURL: "https://sertan-yazilim-default-rtdb.europe-west1.firebasedatabase.app",
       projectId: "sertan-yazilim",
       storageBucket: "sertan-yazilim.firebasestorage.app",
       messagingSenderId: "333001389053",
@@ -290,7 +290,7 @@
 
     let allApps = [];
     let currentFilter = 'all';
-    let globalGroupUrl = "https://google.com";
+    let globalGroupUrl = "https://groups.google.com/g/12-test-14";
     let uploadedBase64Images = [];
     let uploadedLogoBase64 = "";
     let activeModalAppId = null;
