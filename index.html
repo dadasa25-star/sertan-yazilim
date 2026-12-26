@@ -91,6 +91,12 @@
       <i class="fa-solid fa-box-open text-4xl text-brandOrange mb-3"></i>
       <p class="text-slate-600 font-semibold">Bu kategoride henüz uygulama bulunmuyor.</p>
     </div>
+        <div id="resultCounterBar" class="hidden mb-5 flex flex-wrap items-center justify-between gap-2 bg-white px-4 py-2.5 rounded-xl border border-slate-200 shadow-sm text-xs sm:text-sm">
+      <span id="resultCounterText" class="font-bold text-brandBlue"></span>
+      <button id="clearFiltersBtn" onclick="clearAllFilters()" class="hidden text-brandOrange hover:text-orange-700 font-bold underline flex items-center gap-1">
+        <i class="fa-solid fa-rotate-left"></i> Filtreleri Temizle
+      </button>
+    </div>
     <div id="appsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
   </main>
 
@@ -375,6 +381,15 @@
         const matchQuery = !q || (a.name || '').toLowerCase().includes(q) || (a.shortDesc || '').toLowerCase().includes(q) || dev.toLowerCase().includes(q);
         return matchStatus && matchDev && matchQuery;
       });
+      const counterBar = document.getElementById('resultCounterBar');
+      const counterText = document.getElementById('resultCounterText');
+      const clearBtn = document.getElementById('clearFiltersBtn');
+      if (counterBar && counterText) {
+        counterBar.classList.remove('hidden');
+        const hasFilter = q !== '' || selectedDev !== 'all' || currentFilter !== 'all';
+        counterText.textContent = hasFilter ? `Filtreleme sonucu: ${filtered.length} uygulama bulundu` : `Toplam ${filtered.length} uygulama listeleniyor`;
+        if (clearBtn) clearBtn.classList.toggle('hidden', !hasFilter);
+      }
 
       if (filtered.length === 0) { empty.classList.remove('hidden'); return; }
       empty.classList.add('hidden');
@@ -422,6 +437,16 @@
       activeBtn.classList.remove('text-white', 'font-semibold');
       renderPublicApps();
     };
+    window.clearAllFilters = () => {
+      const sInp = document.getElementById('searchInput');
+      const dSel = document.getElementById('devFilterSelect');
+      if (sInp) sInp.value = '';
+      if (dSel) dSel.value = 'all';
+      window.filterApps('all');
+    };
+
+    document.getElementById('searchInput')?.addEventListener('input', () => renderPublicApps());
+    document.getElementById('devFilterSelect')?.addEventListener('change', () => renderPublicApps());
 
     window.openDetailModal = (id) => {
       const item = allApps.find(a => a.id === id);
