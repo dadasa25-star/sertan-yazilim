@@ -267,16 +267,16 @@
   <footer class="bg-slate-900 text-slate-400 text-center py-6 px-4 text-xs border-t-4 border-brandGreen mt-auto">
     <p class="text-white font-semibold mb-1">Sertan Yazılım için Sertan Alver tarafından tasarlanmıştır. Tüm hakları saklıdır.</p>
     <p>Google Play & Kapalı Test Uygulama Merkezi</p>
-  </footer>
+  </footer>  
   <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-    import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
-    import { getDatabase, ref, set, push, onValue, remove, update } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
+    import { initializeApp } from "https://gstatic.com";
+    import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://gstatic.com";
+    import { getDatabase, ref, set, push, onValue, remove, update } from "https://gstatic.com";
 
     const firebaseConfig = {
       apiKey: "AIzaSyBGK7Sndc_0yZGBAsX3OnQMtbxIOCKhkk0",
-      authDomain: "sertan-yazilim.firebaseapp.com",
-      databaseURL: "https://sertan-yazilim-default-rtdb.europe-west1.firebasedatabase.app",
+      authDomain: "https://firebaseapp.com",
+      databaseURL: "https://firebasedatabase.app",
       projectId: "sertan-yazilim",
       storageBucket: "sertan-yazilim.firebasestorage.app",
       messagingSenderId: "333001389053",
@@ -290,11 +290,11 @@
 
     let allApps = [];
     let currentFilter = 'all';
-    let globalGroupUrl = "https://groups.google.com/g/12-test-14";
+    let globalGroupUrl = "https://google.com";
     let uploadedBase64Images = [];
+    let uploadedLogoBase64 = "";
     let activeModalAppId = null;
 
-    // Ortak Grup Linkini Dinle
     onValue(ref(db, 'settings/groupUrl'), (snap) => {
       if (snap.exists() && snap.val()) {
         globalGroupUrl = snap.val();
@@ -303,15 +303,12 @@
       }
     });
 
-    // Uygulamaları Dinle
     onValue(ref(db, 'apps'), (snap) => {
       document.getElementById('loadingBox').classList.add('hidden');
       allApps = [];
       if (snap.exists()) {
         const data = snap.val();
-        Object.keys(data).forEach(key => {
-          allApps.push({ id: key, ...data[key] });
-        });
+        Object.keys(data).forEach(key => { allApps.push({ id: key, ...data[key] }); });
         allApps.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
       }
       renderPublicApps();
@@ -336,16 +333,14 @@
       const empty = document.getElementById('emptyBox');
       grid.innerHTML = '';
       const filtered = currentFilter === 'all' ? allApps : allApps.filter(a => a.status === currentFilter);
-      if (filtered.length === 0) {
-        empty.classList.remove('hidden');
-        return;
-      }
+      if (filtered.length === 0) { empty.classList.remove('hidden'); return; }
       empty.classList.add('hidden');
       filtered.forEach(item => {
         const isPub = item.status === 'published';
         const badgeCls = isPub ? 'bg-emerald-100 text-emerald-700 border-emerald-200' : 'bg-orange-100 text-orange-700 border-orange-200';
         const badgeTxt = isPub ? 'Yayında' : 'Kapalı Test';
         const cover = (item.images && item.images.length > 0) ? item.images[0] : '';
+        const logoSrc = item.logo || cover;
         grid.innerHTML += `
           <div onclick="openDetailModal('${item.id}')" class="bg-white rounded-2xl shadow-sm hover:shadow-xl border border-slate-200 overflow-hidden transition cursor-pointer flex flex-col group">
             <div class="relative h-48 bg-slate-100 overflow-hidden">
@@ -355,8 +350,11 @@
             </div>
             <div class="p-5 flex-grow flex flex-col justify-between space-y-4">
               <div>
-                <h3 class="text-lg font-extrabold text-brandBlue group-hover:text-brandOrange transition">${item.name}</h3>
-                <p class="text-xs sm:text-sm text-slate-600 mt-1.5 line-clamp-2">${item.shortDesc}</p>
+                <div class="flex items-center gap-2.5">
+                  <img src="${logoSrc}" alt="Logo" class="w-9 h-9 rounded-xl object-cover border border-slate-200 shadow-sm flex-shrink-0">
+                  <h3 class="text-lg font-extrabold text-brandBlue group-hover:text-brandOrange transition">${item.name}</h3>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-600 mt-2 line-clamp-2">${item.shortDesc}</p>
               </div>
               <div class="pt-2 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-brandBlue">
                 <span>${item.images ? item.images.length : 1} Görsel • Detayları Gör</span>
@@ -371,10 +369,11 @@
       if (!item) return;
       activeModalAppId = id;
       document.getElementById('modalTitle').textContent = item.name;
-            const mLogo = document.getElementById('modalLogoImg');
-      if (item.logo) { mLogo.src = item.logo; mLogo.classList.remove('hidden'); } else { mLogo.classList.add('hidden'); }
       document.getElementById('modalVersion').textContent = item.version;
       document.getElementById('modalFullDesc').textContent = item.fullDesc;
+
+      const mLogo = document.getElementById('modalLogoImg');
+      if (item.logo) { mLogo.src = item.logo; mLogo.classList.remove('hidden'); } else { mLogo.classList.add('hidden'); }
 
       const isPub = item.status === 'published';
       const badge = document.getElementById('modalBadge');
@@ -387,6 +386,7 @@
       thumbs.innerHTML = '';
       if (imgs.length > 0) {
         mainImg.src = imgs[0];
+        mainImg.onclick = () => openLightbox(mainImg.src);
         imgs.forEach((src, idx) => {
           thumbs.innerHTML += `<img src="${src}" onclick="document.getElementById('modalMainImg').src='${src}'" class="clickable-img w-16 h-16 object-cover rounded-lg border-2 ${idx === 0 ? 'border-brandOrange' : 'border-transparent'} hover:border-brandOrange transition">`;
         });
@@ -406,10 +406,12 @@
       } else if (!joined) {
         area.innerHTML = `<div class="bg-orange-50 border-2 border-brandOrange rounded-2xl p-5 space-y-3 text-center"><p class="text-sm font-bold text-slate-800"><i class="fa-solid fa-lock text-brandOrange mr-1"></i> Kapalı Test Erişim Kilidi</p><p class="text-xs text-slate-600">Bu uygulama kapalı test aşamasındadır. Test indirme linkini görebilmek için önce ortak Google Test Grubumuza katılmalısınız.</p><div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1"><a href="${globalGroupUrl}" target="_blank" class="bg-brandBlue hover:bg-blue-800 text-white text-xs font-bold py-3 px-4 rounded-xl transition">1. Test Grubuna Katıl</a><button onclick="confirmGroupJoin()" class="bg-brandGreen hover:bg-emerald-600 text-white text-xs font-bold py-3 px-4 rounded-xl transition">2. Katıldım, Linki Göster</button></div></div>`;
       } else {
-        area.innerHTML = `<a href="${item.url}" target="_blank" class="block w-full text-center bg-brandOrange hover:bg-orange-600 text-white font-extrabold py-3.5 rounded-xl shadow-lg transition"><i class="fa-solid fa-flask mr-2"></i> Google Play Kapalı Test Linkine Git</a>`;
+        area.innerHTML = `<div class="space-y-2.5"><div class="bg-blue-50 border border-blue-200 rounded-xl p-3 flex flex-wrap items-center justify-between gap-2 text-xs"><span class="text-slate-700 font-medium"><i class="fa-solid fa-circle-info text-brandBlue mr-1"></i> Kapalı test linkinin açılması için Google Test Grubumuza üye olmalısınız.</span><a href="${globalGroupUrl}" target="_blank" class="text-brandBlue font-bold underline hover:text-brandOrange">Test Grubuna Git →</a></div><a href="${item.url}" target="_blank" class="block w-full text-center bg-brandOrange hover:bg-orange-600 text-white font-extrabold py-3.5 rounded-xl shadow-lg transition"><i class="fa-solid fa-flask mr-2"></i> Google Play Kapalı Test Linkine Git</a></div>`;
       }
     }
 
+    window.openLightbox = (src) => { if (!src) return; document.getElementById('lightboxImg').src = src; document.getElementById('lightboxModal').classList.remove('hidden'); document.getElementById('lightboxModal').classList.add('flex'); };
+    window.closeLightbox = () => { document.getElementById('lightboxModal').classList.add('hidden'); document.getElementById('lightboxModal').classList.remove('flex'); };
     window.closeDetailModal = () => { activeModalAppId = null; document.getElementById('detailModal').classList.add('hidden'); document.getElementById('detailModal').classList.remove('flex'); };
     window.openGroupModal = () => { document.getElementById('groupModal').classList.remove('hidden'); document.getElementById('groupModal').classList.add('flex'); };
     window.closeGroupModal = () => { document.getElementById('groupModal').classList.add('hidden'); document.getElementById('groupModal').classList.remove('flex'); };
@@ -431,12 +433,21 @@
         document.getElementById('adminDashboardView').classList.add('hidden');
       }
     });
-
     window.saveGroupSetting = () => {
       const url = document.getElementById('settingGroupUrl').value.trim();
       if (!url) return alert("Geçerli bir grup linki girin.");
       set(ref(db, 'settings/groupUrl'), url).then(() => alert("Ortak grup linki güncellendi!"));
     };
+
+    window.handleLogoFile = async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      uploadedLogoBase64 = await compressImage(file, 256, 0.85);
+      const prev = document.getElementById('logoPreviewImg');
+      prev.src = uploadedLogoBase64;
+      prev.classList.remove('hidden');
+    };
+
     window.handleImageFiles = async (e) => {
       const files = Array.from(e.target.files).slice(0, 6);
       if (files.length === 0) return;
@@ -481,6 +492,7 @@
       const editId = document.getElementById('editAppId').value;
       const payload = {
         name: document.getElementById('appName').value.trim(),
+        logo: uploadedLogoBase64,
         version: document.getElementById('appVersion').value.trim(),
         status: document.getElementById('appStatus').value,
         url: document.getElementById('appUrl').value.trim(),
@@ -507,6 +519,9 @@
       document.getElementById('appUrl').value = item.url;
       document.getElementById('appShortDesc').value = item.shortDesc;
       document.getElementById('appFullDesc').value = item.fullDesc;
+      uploadedLogoBase64 = item.logo || "";
+      const lp = document.getElementById('logoPreviewImg');
+      if (uploadedLogoBase64) { lp.src = uploadedLogoBase64; lp.classList.remove('hidden'); } else { lp.classList.add('hidden'); }
       uploadedBase64Images = item.images || [];
       renderImagePreviews();
       document.getElementById('formHeading').textContent = "Programı Düzenle: " + item.name;
@@ -521,6 +536,8 @@
     window.resetForm = () => {
       document.getElementById('appForm').reset();
       document.getElementById('editAppId').value = '';
+      uploadedLogoBase64 = "";
+      document.getElementById('logoPreviewImg').classList.add('hidden');
       uploadedBase64Images = [];
       document.getElementById('imagePreviewList').innerHTML = '';
       document.getElementById('formHeading').textContent = "Yeni Program / Oyun Ekle";
@@ -535,9 +552,6 @@
         list.innerHTML += `<div class="flex items-center justify-between bg-white p-3 rounded-xl border border-slate-200 gap-2"><div><p class="font-bold text-sm text-slate-800">${item.name} <span class="text-xs text-slate-400">(v${item.version})</span></p><span class="text-[11px] font-semibold ${badge}">${item.status === 'published' ? 'Yayında' : 'Kapalı Test'}</span></div><div class="flex gap-1.5"><button onclick="editApp('${item.id}')" class="bg-blue-50 hover:bg-blue-100 text-brandBlue text-xs font-bold px-3 py-1.5 rounded-lg">Düzenle</button><button onclick="deleteApp('${item.id}', '${item.name}')" class="bg-red-50 hover:bg-red-100 text-red-600 text-xs font-bold px-3 py-1.5 rounded-lg">Sil</button></div></div>`;
       });
     }
-    <img id="modalMainImg" src="" onclick="openLightbox(this.src)" alt="Ekran Görüntüsü" class="clickable-img w-full h-64 md:h-80 object-contain rounded-lg mx-auto">
   </script>
 </body>
 </html>
-
-
