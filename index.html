@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Sertan Yazılım | Resmi Uygulama & Oyun Vitrini</title>
     <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6+5+1/css/all+min+css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <script>
     tailwind.config = {
       theme: {
@@ -131,7 +131,7 @@
         Google Play politikaları gereği kapalı test aşamasındaki uygulamalarımızı indirebilmek için önce ortak test grubumuza katılmanız gerekmektedir.
       </p>
       <div class="space-y-2.5 pt-2">
-        <a id="globalGroupLinkBtn" href="https://groups+google+com/g/12-test-14" target="_blank" class="block w-full bg-brandBlue hover:bg-blue-800 text-white font-bold py-3 rounded-xl shadow transition">
+        <a id="globalGroupLinkBtn" href="https://groups.google.com/g/12-test-14" target="_blank" class="block w-full bg-brandBlue hover:bg-blue-800 text-white font-bold py-3 rounded-xl shadow transition">
           <i class="fa-solid fa-arrow-up-right-from-square mr-1.5"></i> 1. Google Test Grubuna Katıl
         </a>
         <button onclick="confirmGroupJoin()" class="w-full bg-brandGreen hover:bg-emerald-600 text-white font-bold py-3 rounded-xl shadow transition">
@@ -181,7 +181,7 @@
         <div class="bg-orange-50/70 p-4 rounded-xl border border-orange-200 flex flex-col sm:flex-row gap-3 items-end">
           <div class="flex-grow w-full">
             <label class="block text-xs font-bold text-slate-700 mb-1">Ortak Google Test Grubu Linki</label>
-            <input type="text" id="settingGroupUrl" class="w-full px-3 py-2 text-sm border rounded-lg bg-white" placeholder="https://groups+google+com/g/12-test-14">
+            <input type="text" id="settingGroupUrl" class="w-full px-3 py-2 text-sm border rounded-lg bg-white" placeholder="https://groups.google.com/g/12-test-14">
           </div>
           <button onclick="saveGroupSetting()" class="bg-brandOrange hover:bg-orange-600 text-white text-xs font-bold px-4 py-2.5 rounded-lg whitespace-nowrap">Grubu Kaydet</button>
         </div>
@@ -199,8 +199,8 @@
               <input type="text" id="appName" required class="w-full px-3 py-2 text-sm border rounded-lg bg-white" placeholder="Örn: Güncel Piyasa">
             </div>
             <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">Sürüm (YY+MM+DD) *</label>
-              <input type="text" id="appVersion" required class="w-full px-3 py-2 text-sm border rounded-lg bg-white" placeholder="Örn: 26+12+26">
+              <label class="block text-xs font-bold text-slate-700 mb-1">Sürüm (YY.MM.DD) *</label>
+              <input type="text" id="appVersion" required class="w-full px-3 py-2 text-sm border rounded-lg bg-white" placeholder="Örn: 26.12.26">
             </div>
             <div>
               <label class="block text-xs font-bold text-slate-700 mb-1">Yayın Durumu *</label>
@@ -212,7 +212,7 @@
           </div>
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1">Google Play veya Kapalı Test Linki *</label>
-            <input type="url" id="appUrl" required class="w-full px-3 py-2 text-sm border rounded-lg bg-white" placeholder="https://play+google+com/store/apps/details?id=+++">
+            <input type="url" id="appUrl" required class="w-full px-3 py-2 text-sm border rounded-lg bg-white" placeholder="https://play.google.com/store/apps/details?id=+++">
           </div>
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1">Kısa Açıklama (Kartta Görünür) *</label>
