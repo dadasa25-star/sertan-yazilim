@@ -337,19 +337,25 @@
     let activeModalAppId = null;
     let currentUser = null;
 
-    onValue(ref(db, 'settings/groupUrl'), (snap) => {
-      if (snap.exists() && snap.val()) {
-        globalGroupUrl = snap.val();
-        document.getElementById('globalGroupLinkBtn').href = globalGroupUrl;
-        document.getElementById('settingGroupUrl').value = globalGroupUrl;
+       onValue(ref(db, 'apps'), (snap) => {
+      document.getElementById('loadingBox').classList.add('hidden');
+      allApps = [];
+      if (snap.exists()) {
+        const data = snap.val();
+        Object.keys(data).forEach(key => { allApps.push({ id: key, ...data[key] }); });
+        allApps.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
       }
+      populateDevFilter();
+      renderPublicApps();
+      renderAdminApps();
+      if (activeModalAppId) renderModalActionArea(allApps.find(x => x.id === activeModalAppId));
     });
 
-       function populateDevFilter() {
+    function populateDevFilter() {
       const sel = document.getElementById('devFilterSelect');
       if (!sel) return;
       const currentVal = sel.value;
-      const devs = [...new Set(allApps.map(a => (a.devName || 'Sertan Yazılım').trim()))].sort();
+      const devs = Array.from(new Set(allApps.map(a => (a.devName || 'Sertan Yazılım').trim()))).sort();
       sel.innerHTML = '<option value="all">Tüm Geliştiriciler</option>';
       devs.forEach(d => { sel.innerHTML += `<option value="${d}">${d}</option>`; });
       if (devs.includes(currentVal)) sel.value = currentVal;
