@@ -59,16 +59,26 @@
       <p class="text-sm md:text-base text-blue-100 max-w-2xl mx-auto mb-6">
         Sertan Yazılım ve onaylı geliştiricilerimizin uygulamalarını keşfedin. Kapalı test aşamasındaki projelere ortak test grubumuz üzerinden katılarak destek olabilirsiniz.
       </p>
-      <div class="inline-flex bg-white/10 p-1.5 rounded-xl backdrop-blur-sm gap-1 flex-wrap justify-center">
-        <button onclick="filterApps('all')" id="tab-all" class="filter-btn bg-white text-brandBlue font-bold px-4 py-2 rounded-lg text-sm transition">Tümü</button>
-        <button onclick="filterApps('published')" id="tab-published" class="filter-btn text-white hover:bg-white/10 font-semibold px-4 py-2 rounded-lg text-sm transition">
-          <span class="inline-block w-2.5 h-2.5 rounded-full bg-brandGreen mr-1"></span> Yayında
-        </button>
-        <button onclick="filterApps('closed_test')" id="tab-closed_test" class="filter-btn text-white hover:bg-white/10 font-semibold px-4 py-2 rounded-lg text-sm transition">
-          <span class="inline-block w-2.5 h-2.5 rounded-full bg-brandOrange mr-1"></span> Kapalı Test
-        </button>
+            <div class="max-w-3xl mx-auto space-y-3">
+        <div class="inline-flex bg-white/10 p-1.5 rounded-xl backdrop-blur-sm gap-1 flex-wrap justify-center">
+          <button onclick="filterApps('all')" id="tab-all" class="filter-btn bg-white text-brandBlue font-bold px-4 py-2 rounded-lg text-sm transition">Tümü</button>
+          <button onclick="filterApps('published')" id="tab-published" class="filter-btn text-white hover:bg-white/10 font-semibold px-4 py-2 rounded-lg text-sm transition">
+            <span class="inline-block w-2.5 h-2.5 rounded-full bg-brandGreen mr-1"></span> Yayında
+          </button>
+          <button onclick="filterApps('closed_test')" id="tab-closed_test" class="filter-btn text-white hover:bg-white/10 font-semibold px-4 py-2 rounded-lg text-sm transition">
+            <span class="inline-block w-2.5 h-2.5 rounded-full bg-brandOrange mr-1"></span> Kapalı Test
+          </button>
+        </div>
+        <div class="flex flex-col sm:flex-row gap-2.5 justify-center">
+          <div class="relative flex-grow">
+            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+            <input type="text" id="searchInput" oninput="renderPublicApps()" placeholder="Program adı, özellik veya geliştirici ara..." class="w-full pl-10 pr-4 py-2.5 rounded-xl text-slate-800 text-sm font-medium bg-white shadow focus:outline-none focus:ring-2 focus:ring-brandOrange">
+          </div>
+          <select id="devFilterSelect" onchange="renderPublicApps()" class="px-4 py-2.5 rounded-xl text-slate-800 text-sm font-bold bg-white shadow focus:outline-none focus:ring-2 focus:ring-brandOrange">
+            <option value="all">Tüm Geliştiriciler</option>
+          </select>
+        </div>
       </div>
-    </div>
   </section>
 
   <!-- Uygulama Kartları Listesi -->
@@ -226,12 +236,12 @@
           <input type="hidden" id="editAppId">
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">Program Adı *</label>
+             <label class="block text-xs font-bold text-slate-700 mb-1">Program Adı *</label>
               <input type="text" id="appName" required class="w-full px-3 py-2 text-sm border rounded-lg bg-white" placeholder="Örn: Güncel Piyasa">
             </div>
             <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">Geliştirici / Stüdyo Adı *</label>
-              <input type="text" id="appDevName" required class="w-full px-3 py-2 text-sm border rounded-lg bg-white" placeholder="Örn: Sertan Yazılım">
+              <label class="block text-xs font-bold text-slate-700 mb-1">Geliştirici / Takma Adınız veya Stüdyo Adı *</label>
+              <input type="text" id="appDevName" required class="w-full px-3 py-2 text-sm border rounded-lg bg-white" placeholder="Örn: Sertan Yazılım veya Takma Adınız (Sitede bu ad görünür)">
             </div>
           </div>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -335,16 +345,66 @@
       }
     });
 
-    onValue(ref(db, 'apps'), (snap) => {
-      document.getElementById('loadingBox').classList.add('hidden');
-      allApps = [];
-      if (snap.exists()) {
-        const data = snap.val();
-        Object.keys(data).forEach(key => { allApps.push({ id: key, ...data[key] }); });
-        allApps.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-      }
-      renderPublicApps();
-      renderAdminApps();
+       function populateDevFilter() {
+      const sel = document.getElementById('devFilterSelect');
+      if (!sel) return;
+      const currentVal = sel.value;
+      const devs = [...new Set(allApps.map(a => (a.devName || 'Sertan Yazılım').trim()))].sort();
+      sel.innerHTML = '<option value="all">Tüm Geliştiriciler</option>';
+      devs.forEach(d => { sel.innerHTML += `<option value="${d}">${d}</option>`; });
+      if (devs.includes(currentVal)) sel.value = currentVal;
+    }
+
+    function renderPublicApps() {
+      const grid = document.getElementById('appsGrid');
+      const empty = document.getElementById('emptyBox');
+      const q = (document.getElementById('searchInput')?.value || '').toLowerCase().trim();
+      const selectedDev = document.getElementById('devFilterSelect')?.value || 'all';
+      grid.innerHTML = '';
+
+      const filtered = allApps.filter(a => {
+        const matchStatus = currentFilter === 'all' || a.status === currentFilter;
+        const dev = (a.devName || 'Sertan Yazılım').trim();
+        const matchDev = selectedDev === 'all' || dev === selectedDev;
+        const matchQuery = !q || (a.name || '').toLowerCase().includes(q) || (a.shortDesc || '').toLowerCase().includes(q) || dev.toLowerCase().includes(q);
+        return matchStatus && matchDev && matchQuery;
+      });
+
+      if (filtered.length === 0) { empty.classList.remove('hidden'); return; }
+      empty.classList.add('hidden');
+      filtered.forEach(item => {
+        const isPub = item.status === 'published';
+        const badgeCls = isPub ? 'bg-emerald-100 text-emerald-700 border-emerald-200' : 'bg-orange-100 text-orange-700 border-orange-200';
+        const badgeTxt = isPub ? 'Yayında' : 'Kapalı Test';
+        const cover = (item.images && item.images.length > 0) ? item.images[0] : '';
+        const logoSrc = item.logo || cover;
+        grid.innerHTML += `
+          <div onclick="openDetailModal('${item.id}')" class="bg-white rounded-2xl shadow-sm hover:shadow-xl border border-slate-200 overflow-hidden transition cursor-pointer flex flex-col group">
+            <div class="relative h-48 bg-slate-100 overflow-hidden">
+              <img src="${cover}" alt="${item.name}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+              <span class="absolute top-3 right-3 text-xs font-extrabold px-3 py-1 rounded-full border shadow-sm ${badgeCls}">${badgeTxt}</span>
+              <span class="absolute bottom-2 left-2 bg-slate-900/75 text-white text-[11px] font-semibold px-2.5 py-0.5 rounded-md">v${item.version}</span>
+            </div>
+            <div class="p-5 flex-grow flex flex-col justify-between space-y-4">
+              <div>
+                <div class="flex items-center gap-2.5">
+                  <img src="${logoSrc}" alt="Logo" class="w-9 h-9 rounded-xl object-cover border border-slate-200 shadow-sm flex-shrink-0">
+                  <div>
+                    <h3 class="text-lg font-extrabold text-brandBlue group-hover:text-brandOrange transition leading-tight">${item.name}</h3>
+                    <p class="text-[11px] text-slate-400 font-semibold">${item.devName || 'Sertan Yazılım'}</p>
+                  </div>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-600 mt-2.5 line-clamp-2">${item.shortDesc}</p>
+              </div>
+              <div class="pt-2 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-brandBlue">
+                <span>${item.images ? item.images.length : 1} Görsel • Detayları Gör</span>
+                <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition"></i>
+              </div>
+            </div>
+          </div>`;
+      });
+    }
+
       if (activeModalAppId) renderModalActionArea(allApps.find(x => x.id === activeModalAppId));
     });
 
