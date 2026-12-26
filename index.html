@@ -166,8 +166,24 @@
         <div class="w-16 h-16 rounded-full bg-orange-100 text-brandOrange flex items-center justify-center text-3xl mx-auto">
           <i class="fa-solid fa-hourglass-half"></i>
         </div>
+        <!-- Onay Bekleyen Üye Ekranı -->
+      <div id="pendingApprovalView" class="hidden p-8 text-center space-y-4">
+        <div class="w-16 h-16 rounded-full bg-orange-100 text-brandOrange flex items-center justify-center text-3xl mx-auto">
+          <i class="fa-solid fa-hourglass-half"></i>
+        </div>
         <h4 class="text-lg font-extrabold text-slate-800">Üyelik Onayınız Bekleniyor</h4>
-        <p class="text-sm text-slate-600 max-w-lg mx-auto">Başvurunuz (<strong id="pendingEmailText"></strong>) yönetici paneline iletildi. Yönetici onayından sonra kendi uygulamalarınızı ekleyip yönetebilirsiniz.</p>
+        <p class="text-sm text-slate-600 max-w-lg mx-auto">Başvurunuz (<strong id="pendingEmailText"></strong>) yönetici paneline iletildi. Hızlı onay almak için aşağıdaki kanallardan yönetici ile iletişime geçebilirsiniz:</p>
+        
+              <div class="flex flex-wrap justify-center gap-3 pt-1">
+          <a href="https://wa.me/905532114296" target="_blank" class="bg-brandGreen hover:bg-emerald-600 text-white text-xs font-bold px-4 py-2.5 rounded-xl shadow transition inline-flex items-center gap-2">
+            <i class="fa-brands fa-whatsapp text-base"></i> WhatsApp ile İletişime Geç
+          </a>
+          <a href="mailto:dadasa25@gmail.com" class="bg-brandBlue hover:bg-blue-800 text-white text-xs font-bold px-4 py-2.5 rounded-xl shadow transition inline-flex items-center gap-2">
+            <i class="fa-solid fa-envelope"></i> dadasa25@gmail.com
+          </a>
+        </div>
+
+
         <div class="bg-blue-50 border border-blue-200 rounded-xl p-4 max-w-lg mx-auto text-left text-xs text-slate-700 space-y-1.5">
           <p class="font-bold text-brandBlue"><i class="fa-solid fa-circle-info mr-1"></i> Katılım Şartlarımız:</p>
           <p>• Tüm kapalı test uygulamaları yalnızca platformumuzun <strong>Ortak Google Test Grubu</strong> üzerinden yayınlanır.</p>
@@ -175,6 +191,7 @@
         </div>
         <button onclick="adminLogout()" class="bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-bold px-4 py-2 rounded-lg">Çıkış Yap</button>
       </div>
+
 
       <!-- Yetkili Yönetim İçeriği -->
       <div id="adminDashboardView" class="hidden p-6 space-y-6">
