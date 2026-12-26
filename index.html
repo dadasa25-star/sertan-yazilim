@@ -535,6 +535,7 @@
         list.innerHTML += `<div class="flex items-center justify-between bg-white p-3 rounded-xl border border-slate-200 gap-2"><div><p class="font-bold text-sm text-slate-800">${item.name} <span class="text-xs text-slate-400">(v${item.version})</span></p><span class="text-[11px] font-semibold ${badge}">${item.status === 'published' ? 'Yayında' : 'Kapalı Test'}</span></div><div class="flex gap-1.5"><button onclick="editApp('${item.id}')" class="bg-blue-50 hover:bg-blue-100 text-brandBlue text-xs font-bold px-3 py-1.5 rounded-lg">Düzenle</button><button onclick="deleteApp('${item.id}', '${item.name}')" class="bg-red-50 hover:bg-red-100 text-red-600 text-xs font-bold px-3 py-1.5 rounded-lg">Sil</button></div></div>`;
       });
     }
+    <img id="modalMainImg" src="" onclick="openLightbox(this.src)" alt="Ekran Görüntüsü" class="clickable-img w-full h-64 md:h-80 object-contain rounded-lg mx-auto">
   </script>
 </body>
 </html>
