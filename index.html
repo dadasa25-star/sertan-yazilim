@@ -434,9 +434,16 @@
         grid.innerHTML += `
           <div onclick="openDetailModal('${item.id}')" class="bg-white rounded-2xl shadow-sm hover:shadow-xl border border-slate-200 overflow-hidden transition cursor-pointer flex flex-col group">
             <div class="relative h-48 bg-slate-100 overflow-hidden">
-              <img src="${cover}" alt="${item.name}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                      const cover = (item.images && item.images.length > 0) ? item.images[0] : '';
+        const logoSrc = item.logo || cover;
+        const imgCount = item.images ? item.images.length : 1;
+        grid.innerHTML += `
+          <div onclick="openDetailModal('${item.id}')" class="bg-white rounded-2xl shadow-sm hover:shadow-xl border border-slate-200 overflow-hidden transition cursor-pointer flex flex-col group">
+            <div class="relative h-48 bg-slate-100 overflow-hidden">
+              <img id="card-img-${item.id}" data-idx="0" src="${cover}" alt="${item.name}" class="w-full h-full object-cover group-hover:scale-105 transition-opacity duration-500">
               <span class="absolute top-3 right-3 text-xs font-extrabold px-3 py-1 rounded-full border shadow-sm ${badgeCls}">${badgeTxt}</span>
               <span class="absolute bottom-2 left-2 bg-slate-900/75 text-white text-[11px] font-semibold px-2.5 py-0.5 rounded-md">v${item.version}</span>
+              ${imgCount > 1 ? `<span id="card-dot-${item.id}" class="absolute bottom-2 right-2 bg-black/65 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">1 / ${imgCount}</span>` : ''}
             </div>
             <div class="p-5 flex-grow flex flex-col justify-between space-y-4">
               <div>
@@ -447,10 +454,10 @@
                     <p class="text-[11px] text-slate-400 font-semibold">${item.devName || 'Sertan Yazılım'}</p>
                   </div>
                 </div>
-                               <p class="text-xs sm:text-sm text-slate-600 mt-2.5 line-clamp-2">${item.shortDesc}</p>
+                <p class="text-xs sm:text-sm text-slate-600 mt-2.5 line-clamp-2">${item.shortDesc}</p>
               </div>
               <div class="pt-2 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-brandBlue">
-                <span>${item.images ? item.images.length : 1} Görsel • Detayları Gör</span>
+                <span>${imgCount} Görsel • Detayları Gör</span>
                 <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition"></i>
               </div>
             </div>
