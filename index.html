@@ -460,10 +460,12 @@
                 <span>${imgCount} Görsel • Detayları Gör</span>
                 <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition"></i>
               </div>
-            </div>
+                     </div>
           </div>`;
       });
+      startCardSlideshows();
     }
+
 
     window.filterApps = (type) => {
       currentFilter = type;
@@ -508,17 +510,33 @@
       const mainImg = document.getElementById('modalMainImg');
       const thumbs = document.getElementById('modalThumbs');
       thumbs.innerHTML = '';
-      if (imgs.length > 0) {
-        mainImg.src = imgs[0];
-        mainImg.onclick = () => openLightbox(mainImg.src);
+           if (imgs.length > 0) {
+        let modalSlideIdx = 0;
+        const showModalSlide = (index) => {
+          modalSlideIdx = (index + imgs.length) % imgs.length;
+          mainImg.src = imgs[modalSlideIdx];
+          thumbs.querySelectorAll('img').forEach((t, i) => {
+            t.classList.toggle('border-brandOrange', i === modalSlideIdx);
+            t.classList.toggle('border-transparent', i !== modalSlideIdx);
+          });
+        };
         imgs.forEach((src, idx) => {
-          thumbs.innerHTML += `<img src="${src}" onclick="document.getElementById('modalMainImg').src='${src}'" class="clickable-img w-16 h-16 object-cover rounded-lg border-2 ${idx === 0 ? 'border-brandOrange' : 'border-transparent'} hover:border-brandOrange transition">`;
+          const tImg = document.createElement('img');
+          tImg.src = src;
+          tImg.className = `clickable-img w-16 h-16 object-cover rounded-lg border-2 ${idx === 0 ? 'border-brandOrange' : 'border-transparent'} hover:border-brandOrange transition`;
+          tImg.onclick = () => {
+            clearInterval(window.modalSlideTimer);
+            showModalSlide(idx);
+          };
+          thumbs.appendChild(tImg);
         });
+        showModalSlide(0);
+        clearInterval(window.modalSlideTimer);
+        if (imgs.length > 1) {
+          window.modalSlideTimer = setInterval(() => showModalSlide(modalSlideIdx + 1), 3000);
+        }
       }
-      renderModalActionArea(item);
-      document.getElementById('detailModal').classList.remove('hidden');
-      document.getElementById('detailModal').classList.add('flex');
-    };
+
 
     function renderModalActionArea(item) {
       if (!item) return;
@@ -532,7 +550,23 @@
 
     window.openLightbox = (src) => { if (!src) return; document.getElementById('lightboxImg').src = src; document.getElementById('lightboxModal').classList.remove('hidden'); document.getElementById('lightboxModal').classList.add('flex'); };
     window.closeLightbox = () => { document.getElementById('lightboxModal').classList.add('hidden'); document.getElementById('lightboxModal').classList.remove('flex'); };
-    window.closeDetailModal = () => { activeModalAppId = null; document.getElementById('detailModal').classList.add('hidden'); document.getElementById('detailModal').classList.remove('flex'); };
+    window.closeDetailModal = () => { clearInterval(window.modalSlideTimer); activeModalAppId = null; document.getElementById('detailModal').classList.add('hidden'); document.getElementById('detailModal').classList.remove('flex'); };
+
+    function startCardSlideshows() {
+      clearInterval(window.cardSlideTimer);
+      window.cardSlideTimer = setInterval(() => {
+        allApps.forEach(item => {
+          if (!item.images || item.images.length <= 1) return;
+          const imgEl = document.getElementById('card-img-' + item.id);
+          const dotEl = document.getElementById('card-dot-' + item.id);
+          if (!imgEl) return;
+          const nextIdx = (parseInt(imgEl.dataset.idx || '0', 10) + 1) % item.images.length;
+          imgEl.dataset.idx = nextIdx;
+          imgEl.src = item.images[nextIdx];
+          if (dotEl) dotEl.textContent = `${nextIdx + 1} / ${item.images.length}`;
+        });
+      }, 3500);
+    }
     window.openGroupModal = () => { document.getElementById('groupModal').classList.remove('hidden'); document.getElementById('groupModal').classList.add('flex'); };
     window.closeGroupModal = () => { document.getElementById('groupModal').classList.add('hidden'); document.getElementById('groupModal').classList.remove('flex'); };
     window.confirmGroupJoin = () => { localStorage.setItem('sertan_test_group_joined', 'true'); closeGroupModal(); };
