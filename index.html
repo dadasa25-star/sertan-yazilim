@@ -342,6 +342,39 @@
     let activeModalAppId = null;
     let currentUser = null;
 
+    // Otomatik slayt gösterisi (tasarım ve mevcut görseller değişmez).
+    const SLIDE_INTERVAL_MS = 3000;
+    let cardSlideTimer = null;
+    let detailSlideTimer = null;
+
+    function stopCardSlideshow() {
+      if (cardSlideTimer !== null) clearInterval(cardSlideTimer);
+      cardSlideTimer = null;
+    }
+
+    function startCardSlideshow(grid, items) {
+      stopCardSlideshow();
+      const slides = items.map((item, index) => ({
+        img: grid.children[index]?.querySelector('img'),
+        images: Array.isArray(item.images) ? item.images.filter(Boolean) : [],
+        index: 0
+      })).filter(slide => slide.img && slide.images.length > 1);
+      if (!slides.length) return;
+      cardSlideTimer = setInterval(() => {
+        if (document.hidden) return;
+        slides.forEach(slide => {
+          if (!slide.img.isConnected) return;
+          slide.index = (slide.index + 1) % slide.images.length;
+          slide.img.src = slide.images[slide.index];
+        });
+      }, SLIDE_INTERVAL_MS);
+    }
+
+    function stopDetailSlideshow() {
+      if (detailSlideTimer !== null) clearInterval(detailSlideTimer);
+      detailSlideTimer = null;
+    }
+
        onValue(ref(db, 'apps'), (snap) => {
       document.getElementById('loadingBox').classList.add('hidden');
       allApps = [];
@@ -371,6 +404,7 @@
       const empty = document.getElementById('emptyBox');
       const q = (document.getElementById('searchInput')?.value || '').toLowerCase().trim();
       const selectedDev = document.getElementById('devFilterSelect')?.value || 'all';
+      stopCardSlideshow();
       grid.innerHTML = '';
 
       const filtered = allApps.filter(a => {
@@ -423,6 +457,7 @@
             </div>
           </div>`;
       });
+      startCardSlideshow(grid, filtered);
     }
 
     window.filterApps = (type) => {
@@ -464,16 +499,46 @@
       badge.textContent = isPub ? 'Yayında' : 'Kapalı Test';
       badge.className = `text-xs font-extrabold px-3 py-1 rounded-full ${isPub ? 'bg-emerald-100 text-emerald-700' : 'bg-orange-100 text-orange-700'}`;
 
-      const imgs = item.images || [];
+      stopDetailSlideshow();
+      const imgs = Array.isArray(item.images) ? item.images.filter(Boolean) : [];
       const mainImg = document.getElementById('modalMainImg');
       const thumbs = document.getElementById('modalThumbs');
       thumbs.innerHTML = '';
+      let slideIndex = 0;
+      function showDetailSlide(index) {
+        if (!imgs.length) return;
+        slideIndex = (index + imgs.length) % imgs.length;
+        mainImg.src = imgs[slideIndex];
+        Array.from(thumbs.children).forEach((thumb, idx) => {
+          thumb.classList.toggle('border-brandOrange', idx === slideIndex);
+          thumb.classList.toggle('border-transparent', idx !== slideIndex);
+        });
+      }
+      function restartDetailSlideshow() {
+        stopDetailSlideshow();
+        if (imgs.length < 2) return;
+        detailSlideTimer = setInterval(() => {
+          if (document.hidden || activeModalAppId !== id ||
+              document.getElementById('detailModal').classList.contains('hidden') ||
+              !document.getElementById('lightboxModal').classList.contains('hidden')) return;
+          showDetailSlide(slideIndex + 1);
+        }, SLIDE_INTERVAL_MS);
+      }
       if (imgs.length > 0) {
         mainImg.src = imgs[0];
         mainImg.onclick = () => openLightbox(mainImg.src);
         imgs.forEach((src, idx) => {
-          thumbs.innerHTML += `<img src="${src}" onclick="document.getElementById('modalMainImg').src='${src}'" class="clickable-img w-16 h-16 object-cover rounded-lg border-2 ${idx === 0 ? 'border-brandOrange' : 'border-transparent'} hover:border-brandOrange transition">`;
+          thumbs.innerHTML += `<img src="${src}" class="clickable-img w-16 h-16 object-cover rounded-lg border-2 ${idx === 0 ? 'border-brandOrange' : 'border-transparent'} hover:border-brandOrange transition">`;
         });
+        Array.from(thumbs.children).forEach((thumb, idx) => {
+          thumb.addEventListener('click', () => {
+            showDetailSlide(idx);
+            restartDetailSlideshow();
+          });
+        });
+        restartDetailSlideshow();
+      } else {
+        mainImg.removeAttribute('src');
       }
       renderModalActionArea(item);
       document.getElementById('detailModal').classList.remove('hidden');
@@ -492,7 +557,7 @@
 
     window.openLightbox = (src) => { if (!src) return; document.getElementById('lightboxImg').src = src; document.getElementById('lightboxModal').classList.remove('hidden'); document.getElementById('lightboxModal').classList.add('flex'); };
     window.closeLightbox = () => { document.getElementById('lightboxModal').classList.add('hidden'); document.getElementById('lightboxModal').classList.remove('flex'); };
-    window.closeDetailModal = () => { activeModalAppId = null; document.getElementById('detailModal').classList.add('hidden'); document.getElementById('detailModal').classList.remove('flex'); };
+    window.closeDetailModal = () => { stopDetailSlideshow(); activeModalAppId = null; document.getElementById('detailModal').classList.add('hidden'); document.getElementById('detailModal').classList.remove('flex'); };
     window.openGroupModal = () => { document.getElementById('groupModal').classList.remove('hidden'); document.getElementById('groupModal').classList.add('flex'); };
     window.closeGroupModal = () => { document.getElementById('groupModal').classList.add('hidden'); document.getElementById('groupModal').classList.remove('flex'); };
     window.confirmGroupJoin = () => { localStorage.setItem('sertan_test_group_joined', 'true'); closeGroupModal(); };
