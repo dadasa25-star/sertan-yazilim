@@ -5,39 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Sertan Yazılım | Uygulama & Ortak Kapalı Test Merkezi</title>
   <link rel="icon" type="image/png" href="logo.png">
-   <!-- SEO & Arama Motoru Etiketleri -->
-  <meta name="description" content="Sertan Yazılım resmi mobil uygulama, oyun vitrini ve Google Play ortak kapalı test merkezi. Yayınlanan ve test aşamasındaki Android projelerimizi keşfedin.">
-  <meta name="keywords" content="Sertan Yazılım, Sertan Games, Android Uygulamalar, Google Play Kapalı Test, 12 Test Kullanıcısı, Sınav Ustası, Güncel Piyasa, Kedi Bulmaca">
-  <meta name="author" content="Sertan Alver - Sertan Yazılım">
-  <meta name="robots" content="index, follow">
-  <link rel="canonical" href="https://dadasa25-star.github.io/sertan-yazilim/">
-
-  <!-- Sosyal Medya & WhatsApp Paylaşım Kartı (Open Graph) -->
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Sertan Yazılım">
-  <meta property="og:title" content="Sertan Yazılım | Resmi Uygulama & Ortak Kapalı Test Merkezi">
-  <meta property="og:description" content="Sertan Yazılım ve onaylı geliştiricilerimizin Android uygulamalarını keşfedin, ortak kapalı test grubumuza katılarak erken erişim sağlayın.">
-  <meta property="og:url" content="https://dadasa25-star.github.io/sertan-yazilim/">
-  <meta property="og:image" content="https://dadasa25-star.github.io/sertan-yazilim/logo.png">
-
-  <!-- X (Twitter) Paylaşım Kartı -->
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Sertan Yazılım | Uygulama & Kapalı Test Merkezi">
-  <meta name="twitter:description" content="Resmi Android uygulamalarımız ve Google Play ortak kapalı test platformu.">
-  <meta name="twitter:image" content="https://dadasa25-star.github.io/sertan-yazilim/logo.png">
-
-  <!-- Google Yapılandırılmış Veri (JSON-LD) -->
-  <script type="application/ld.json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": "Sertan Yazılım",
-    "alternateName": "Sertan Games",
-    "url": "https://dadasa25-star.github.io/sertan-yazilim/",
-    "logo": "https://dadasa25-star.github.io/sertan-yazilim/logo.png",
-    "founder": { "@type": "Person", "name": "Sertan Alver" }
-  }
-  </script>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <script>
@@ -434,16 +401,9 @@
         grid.innerHTML += `
           <div onclick="openDetailModal('${item.id}')" class="bg-white rounded-2xl shadow-sm hover:shadow-xl border border-slate-200 overflow-hidden transition cursor-pointer flex flex-col group">
             <div class="relative h-48 bg-slate-100 overflow-hidden">
-                      const cover = (item.images && item.images.length > 0) ? item.images[0] : '';
-        const logoSrc = item.logo || cover;
-        const imgCount = item.images ? item.images.length : 1;
-        grid.innerHTML += `
-          <div onclick="openDetailModal('${item.id}')" class="bg-white rounded-2xl shadow-sm hover:shadow-xl border border-slate-200 overflow-hidden transition cursor-pointer flex flex-col group">
-            <div class="relative h-48 bg-slate-100 overflow-hidden">
-              <img id="card-img-${item.id}" data-idx="0" src="${cover}" alt="${item.name}" class="w-full h-full object-cover group-hover:scale-105 transition-opacity duration-500">
+              <img src="${cover}" alt="${item.name}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
               <span class="absolute top-3 right-3 text-xs font-extrabold px-3 py-1 rounded-full border shadow-sm ${badgeCls}">${badgeTxt}</span>
               <span class="absolute bottom-2 left-2 bg-slate-900/75 text-white text-[11px] font-semibold px-2.5 py-0.5 rounded-md">v${item.version}</span>
-              ${imgCount > 1 ? `<span id="card-dot-${item.id}" class="absolute bottom-2 right-2 bg-black/65 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">1 / ${imgCount}</span>` : ''}
             </div>
             <div class="p-5 flex-grow flex flex-col justify-between space-y-4">
               <div>
@@ -454,18 +414,16 @@
                     <p class="text-[11px] text-slate-400 font-semibold">${item.devName || 'Sertan Yazılım'}</p>
                   </div>
                 </div>
-                <p class="text-xs sm:text-sm text-slate-600 mt-2.5 line-clamp-2">${item.shortDesc}</p>
+                               <p class="text-xs sm:text-sm text-slate-600 mt-2.5 line-clamp-2">${item.shortDesc}</p>
               </div>
               <div class="pt-2 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-brandBlue">
-                <span>${imgCount} Görsel • Detayları Gör</span>
+                <span>${item.images ? item.images.length : 1} Görsel • Detayları Gör</span>
                 <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition"></i>
               </div>
-                     </div>
+            </div>
           </div>`;
       });
-      startCardSlideshows();
     }
-
 
     window.filterApps = (type) => {
       currentFilter = type;
@@ -510,33 +468,17 @@
       const mainImg = document.getElementById('modalMainImg');
       const thumbs = document.getElementById('modalThumbs');
       thumbs.innerHTML = '';
-           if (imgs.length > 0) {
-        let modalSlideIdx = 0;
-        const showModalSlide = (index) => {
-          modalSlideIdx = (index + imgs.length) % imgs.length;
-          mainImg.src = imgs[modalSlideIdx];
-          thumbs.querySelectorAll('img').forEach((t, i) => {
-            t.classList.toggle('border-brandOrange', i === modalSlideIdx);
-            t.classList.toggle('border-transparent', i !== modalSlideIdx);
-          });
-        };
+      if (imgs.length > 0) {
+        mainImg.src = imgs[0];
+        mainImg.onclick = () => openLightbox(mainImg.src);
         imgs.forEach((src, idx) => {
-          const tImg = document.createElement('img');
-          tImg.src = src;
-          tImg.className = `clickable-img w-16 h-16 object-cover rounded-lg border-2 ${idx === 0 ? 'border-brandOrange' : 'border-transparent'} hover:border-brandOrange transition`;
-          tImg.onclick = () => {
-            clearInterval(window.modalSlideTimer);
-            showModalSlide(idx);
-          };
-          thumbs.appendChild(tImg);
+          thumbs.innerHTML += `<img src="${src}" onclick="document.getElementById('modalMainImg').src='${src}'" class="clickable-img w-16 h-16 object-cover rounded-lg border-2 ${idx === 0 ? 'border-brandOrange' : 'border-transparent'} hover:border-brandOrange transition">`;
         });
-        showModalSlide(0);
-        clearInterval(window.modalSlideTimer);
-        if (imgs.length > 1) {
-          window.modalSlideTimer = setInterval(() => showModalSlide(modalSlideIdx + 1), 3000);
-        }
       }
-
+      renderModalActionArea(item);
+      document.getElementById('detailModal').classList.remove('hidden');
+      document.getElementById('detailModal').classList.add('flex');
+    };
 
     function renderModalActionArea(item) {
       if (!item) return;
@@ -550,23 +492,7 @@
 
     window.openLightbox = (src) => { if (!src) return; document.getElementById('lightboxImg').src = src; document.getElementById('lightboxModal').classList.remove('hidden'); document.getElementById('lightboxModal').classList.add('flex'); };
     window.closeLightbox = () => { document.getElementById('lightboxModal').classList.add('hidden'); document.getElementById('lightboxModal').classList.remove('flex'); };
-    window.closeDetailModal = () => { clearInterval(window.modalSlideTimer); activeModalAppId = null; document.getElementById('detailModal').classList.add('hidden'); document.getElementById('detailModal').classList.remove('flex'); };
-
-    function startCardSlideshows() {
-      clearInterval(window.cardSlideTimer);
-      window.cardSlideTimer = setInterval(() => {
-        allApps.forEach(item => {
-          if (!item.images || item.images.length <= 1) return;
-          const imgEl = document.getElementById('card-img-' + item.id);
-          const dotEl = document.getElementById('card-dot-' + item.id);
-          if (!imgEl) return;
-          const nextIdx = (parseInt(imgEl.dataset.idx || '0', 10) + 1) % item.images.length;
-          imgEl.dataset.idx = nextIdx;
-          imgEl.src = item.images[nextIdx];
-          if (dotEl) dotEl.textContent = `${nextIdx + 1} / ${item.images.length}`;
-        });
-      }, 3500);
-    }
+    window.closeDetailModal = () => { activeModalAppId = null; document.getElementById('detailModal').classList.add('hidden'); document.getElementById('detailModal').classList.remove('flex'); };
     window.openGroupModal = () => { document.getElementById('groupModal').classList.remove('hidden'); document.getElementById('groupModal').classList.add('flex'); };
     window.closeGroupModal = () => { document.getElementById('groupModal').classList.add('hidden'); document.getElementById('groupModal').classList.remove('flex'); };
     window.confirmGroupJoin = () => { localStorage.setItem('sertan_test_group_joined', 'true'); closeGroupModal(); };
@@ -779,7 +705,3 @@
   </script>
 </body>
 </html>
-User-agent: *
-Allow: /
-
-Sitemap: https://dadasa25-star.github.io/sertan-yazilim/sitemap.xml
