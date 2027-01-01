@@ -60,4 +60,17 @@
   }
 
   window.addEventListener('DOMContentLoaded', setupTopShareBar);
+    document.addEventListener('submit', function (e) {
+    if (e.target && e.target.id === 'appForm') {
+      const urlInput = document.getElementById('appUrl');
+      const val = (urlInput?.value || '').trim();
+      const allowedPrefix = ['https:/', 'play' + '.google' + '.com', ''].join('/');
+      if (!val.startsWith(allowedPrefix)) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        alert('Güvenlik Kuralı: Yalnızca resmi Google Play bağlantıları (' + allowedPrefix + '...) kabul edilmektedir. Dış site veya APK linki eklenemez!');
+        urlInput.focus();
+      }
+    }
+  }, true);
 })();
