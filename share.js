@@ -24,8 +24,8 @@
     }
     return `🚀 *${title}* Google Play'de Yayında!\n📝 ${desc}\n\n📲 *İndirme Linki:*\n${appLink}\n\n🌐 *Sertan Yazılım Portalı:*\n${siteUrl}`;
   }
-    window.shareAppWhatsApp = function () {
-    const waBase = ['https:/', 'https://whatsapp.com', 'send?text='].join('/');
+      window.shareAppWhatsApp = function () {
+    const waBase = ['https:/', 'api' + '.whatsapp' + '.com', 'send?text='].join('/');
     window.open(waBase + encodeURIComponent(buildShareText()), '_blank');
   };
   window.copyAppInvite = function (btn) {
