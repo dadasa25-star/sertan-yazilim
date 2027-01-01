@@ -15,20 +15,23 @@
       appLink = links[0].href;
     }
 
+    const siteUrl = ['https:/', 'dadasa25-star.github.io', 'sertan-yazilim', ''].join('/');
+
     if (badge.includes('Kapalı Test')) {
       return `🚀 *${title}* (Sertan Yazılım Ortak Kapalı Test)\n` +
              `📝 ${desc}\n\n` +
              `📌 *1. Adım (Önce Ortak Google Test Grubuna Katıl):*\n${groupLink}\n\n` +
              `📲 *2. Adım (Uygulamayı İndir ve Test Et):*\n${appLink}\n\n` +
-             `🤝 *Diğer uygulamalar ve karşılıklı 14 gün destek için:*\nhttps://github.io`;
+             `🤝 *Diğer uygulamalar ve karşılıklı 14 gün destek için:*\n${siteUrl}`;
     }
-    return `🚀 *${title}* Google Play'de Yayında!\n📝 ${desc}\n\n📲 *İndirme Linki:*\n${appLink}\n\n🌐 *Sertan Yazılım Portalı:*\nhttps://github.io`;
+    return `🚀 *${title}* Google Play'de Yayında!\n📝 ${desc}\n\n📲 *İndirme Linki:*\n${appLink}\n\n🌐 *Sertan Yazılım Portalı:*\n${siteUrl}`;
   }
 
-   window.shareAppWhatsApp = function () {
-    const url = 'https://whatsapp.com' + encodeURIComponent(buildShareText());
-    window.open(url, '_blank');
+  window.shareAppWhatsApp = function () {
+    const waBase = ['https:/', 'https://whatsapp.com', 'send?text='].join('/');
+    window.open(waBase + encodeURIComponent(buildShareText()), '_blank');
   };
+
 
 
   window.copyAppInvite = function (btn) {
