@@ -25,10 +25,11 @@
     return `🚀 *${title}* Google Play'de Yayında!\n📝 ${desc}\n\n📲 *İndirme Linki:*\n${appLink}\n\n🌐 *Sertan Yazılım Portalı:*\nhttps://github.io`;
   }
 
-  window.shareAppWhatsApp = function () {
-    const url = 'https://' + 'https://whatsapp.com' + encodeURIComponent(buildShareText());
+   window.shareAppWhatsApp = function () {
+    const url = 'https://whatsapp.com' + encodeURIComponent(buildShareText());
     window.open(url, '_blank');
   };
+
 
   window.copyAppInvite = function (btn) {
     navigator.clipboard.writeText(buildShareText()).then(() => {
