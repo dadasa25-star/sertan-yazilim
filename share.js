@@ -24,12 +24,10 @@
     }
     return `🚀 *${title}* Google Play'de Yayında!\n📝 ${desc}\n\n📲 *İndirme Linki:*\n${appLink}\n\n🌐 *Sertan Yazılım Portalı:*\nhttps://dadasa25-star.github.io/sertan-yazilim/`;
   }
-
   window.shareAppWhatsApp = function () {
     const text = buildShareText();
-    window.open('https://wa.me' + encodeURIComponent(text), '_blank');
+    window.open('https://whatsapp.com' + encodeURIComponent(text), '_blank');
   };
-
   window.copyAppInvite = function (btn) {
     const text = buildShareText();
     navigator.clipboard.writeText(text).then(() => {
