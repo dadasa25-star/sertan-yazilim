@@ -14,9 +14,7 @@
     } else if (links.length === 1) {
       appLink = links[0].href;
     }
-
     const siteUrl = ['https:/', 'dadasa25-star.github.io', 'sertan-yazilim', ''].join('/');
-
     if (badge.includes('Kapalı Test')) {
       return `🚀 *${title}* (Sertan Yazılım Ortak Kapalı Test)\n` +
              `📝 ${desc}\n\n` +
@@ -26,14 +24,10 @@
     }
     return `🚀 *${title}* Google Play'de Yayında!\n📝 ${desc}\n\n📲 *İndirme Linki:*\n${appLink}\n\n🌐 *Sertan Yazılım Portalı:*\n${siteUrl}`;
   }
-
-  window.shareAppWhatsApp = function () {
+    window.shareAppWhatsApp = function () {
     const waBase = ['https:/', 'https://whatsapp.com', 'send?text='].join('/');
     window.open(waBase + encodeURIComponent(buildShareText()), '_blank');
   };
-
-
-
   window.copyAppInvite = function (btn) {
     navigator.clipboard.writeText(buildShareText()).then(() => {
       const orig = btn.innerHTML;
